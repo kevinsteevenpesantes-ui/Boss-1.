@@ -46,7 +46,6 @@ public class DarkSkeletonEntity extends AbstractSkeletonEntity {
     }
 
     // Igual que hace el Stray vanilla, pero con nuestros valores.
-    @Override
     protected PersistentProjectileEntity createArrowProjectile(ItemStack arrow, float damageModifier, @Nullable ItemStack shotFrom) {
         PersistentProjectileEntity projectile = super.createArrowProjectile(arrow, damageModifier, shotFrom);
         if (projectile instanceof ArrowEntity arrowEntity) {
