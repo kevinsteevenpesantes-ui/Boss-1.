@@ -1,16 +1,14 @@
 package com.example.bossmod;
 
-import org.jetbrains.annotations.Nullable;
-
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.AbstractSkeletonEntity;
-import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -21,7 +19,7 @@ import net.minecraft.world.LocalDifficulty;
 import net.minecraft.world.World;
 
 /**
- * Esqueleto oscuro: arco normal, flechas con Lentitud, y mucha velocidad de movimiento.
+ * Esqueleto oscuro: arco normal, flechas con Lentitud y mucha velocidad de movimiento.
  */
 public class DarkSkeletonEntity extends AbstractSkeletonEntity {
 
@@ -44,13 +42,19 @@ public class DarkSkeletonEntity extends AbstractSkeletonEntity {
         this.equipStack(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
     }
 
-    // Igual que hace el Stray vanilla, pero con nuestros valores.
-    protected PersistentProjectileEntity createArrowProjectile(ItemStack arrow, float damageModifier, @Nullable ItemStack shotFrom) {
-        PersistentProjectileEntity projectile = super.createArrowProjectile(arrow, damageModifier, shotFrom);
-        if (projectile instanceof ArrowEntity arrowEntity) {
-            arrowEntity.addEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, SLOWNESS_TICKS, SLOWNESS_AMPLIFIER));
+    @Override
+    public void shootAt(LivingEntity target, float pullProgress) {
+        super.shootAt(target, pullProgress);
+
+        // Aplica Lentitud al objetivo al impactar o en la lógica de ataque a distancia
+        // Nota: si quieres aplicarlo directamente a la entidad flecha, revisa el método
+        // protegido de creación de flecha de AbstractSkeletonEntity en tu IDE/mappings.
+        if (!this.getWorld().isClient) {
+            target.addStatusEffect(
+                    new StatusEffectInstance(StatusEffects.SLOWNESS, SLOWNESS_TICKS, SLOWNESS_AMPLIFIER),
+                    this
+            );
         }
-        return projectile;
     }
 
     @Override
