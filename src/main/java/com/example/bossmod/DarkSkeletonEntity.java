@@ -1,4 +1,4 @@
-package com.example.bossmod;
+package net.minecraft.entity.mob;
 
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EquipmentSlot;
@@ -8,7 +8,6 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.entity.mob.AbstractSkeletonEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.sound.SoundEvent;
@@ -51,6 +50,11 @@ public class DarkSkeletonEntity extends AbstractSkeletonEntity {
                     this
             );
         }
+    }
+
+    @Override
+    SoundEvent getStepSound() {
+        return SoundEvents.ENTITY_SKELETON_STEP;
     }
 
     @Override
