@@ -1,4 +1,4 @@
-package com.example.yourmod.entity; // <-- cambia al paquete de tu mod
+package com.example.bossmod;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -14,12 +14,12 @@ import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.LocalDifficulty;
 import net.minecraft.world.World;
-import net.minecraft.sound.BlockSoundGroup;
 
 /**
  * Esqueleto oscuro: arco normal, flechas con Lentitud, y mucha velocidad de movimiento.
@@ -56,8 +56,8 @@ public class DarkSkeletonEntity extends AbstractSkeletonEntity {
     }
 
     @Override
-    protected SoundEvent getStepSound() {
-        return SoundEvents.ENTITY_SKELETON_STEP;
+    protected BlockSoundGroup getStepSound() {
+        return BlockSoundGroup.STONE;
     }
 
     @Override
@@ -70,6 +70,11 @@ public class DarkSkeletonEntity extends AbstractSkeletonEntity {
         return SoundEvents.ENTITY_SKELETON_HURT;
     }
 
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.ENTITY_SKELETON_DEATH;
+    }
+}
     @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.ENTITY_SKELETON_DEATH;
