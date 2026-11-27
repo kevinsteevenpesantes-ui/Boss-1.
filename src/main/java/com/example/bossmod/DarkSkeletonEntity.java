@@ -9,7 +9,6 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.AbstractSkeletonEntity;
-import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.sound.SoundEvent;
@@ -46,9 +45,6 @@ public class DarkSkeletonEntity extends AbstractSkeletonEntity {
     public void shootAt(LivingEntity target, float pullProgress) {
         super.shootAt(target, pullProgress);
 
-        // Aplica Lentitud al objetivo al impactar o en la lógica de ataque a distancia
-        // Nota: si quieres aplicarlo directamente a la entidad flecha, revisa el método
-        // protegido de creación de flecha de AbstractSkeletonEntity en tu IDE/mappings.
         if (!this.getWorld().isClient) {
             target.addStatusEffect(
                     new StatusEffectInstance(StatusEffects.SLOWNESS, SLOWNESS_TICKS, SLOWNESS_AMPLIFIER),
