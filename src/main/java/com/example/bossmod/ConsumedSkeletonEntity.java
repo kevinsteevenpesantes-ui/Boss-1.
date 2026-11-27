@@ -120,7 +120,6 @@ public class ConsumedSkeletonEntity extends AbstractSkeletonEntity {
     }
 
     // ---- Melee con Wither ----
-    @Override
     public boolean tryAttack(ServerWorld world, Entity target) {
         if (!super.tryAttack(world, target)) return false;
         if (target instanceof LivingEntity living) {
