@@ -18,6 +18,7 @@ import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.random.Random;
@@ -130,8 +131,8 @@ public class ConsumedSkeletonEntity extends AbstractSkeletonEntity {
 
     // ---- Sonidos ----
     @Override
-    protected SoundEvent getStepSound() {
-        return SoundEvents.ENTITY_SKELETON_STEP;
+    protected BlockSoundGroup getStepSound() {
+        return BlockSoundGroup.STONE;
     }
 
     @Override
