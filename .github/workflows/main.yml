@@ -23,6 +23,10 @@ jobs:
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v3
 
+      - name: Inspect getStepSound in AbstractSkeletonEntity sources
+        run: |
+          find /home/runner/.gradle -name "*AbstractSkeletonEntity*.java" -exec grep -n -C 3 "getStepSound" {} + 2>/dev/null || true
+
       - name: Build with Gradle
         run: gradle build --no-daemon
 
