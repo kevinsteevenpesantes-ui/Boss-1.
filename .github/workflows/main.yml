@@ -24,24 +24,7 @@ jobs:
         uses: gradle/gradle-build-action@v3
 
       - name: Build with Gradle
-        id: build_gradle
-        continue-on-error: true
         run: gradle build --no-daemon
-
-      - name: Inspect AbstractSkeletonEntity methods with javap
-        if: steps.build_gradle.outcome == 'failure'
-        run: |
-          for JAR in $(find /home/runner/.gradle/caches/fabric-loom -name "*.jar" 2>/dev/null); do
-            if javap -cp "$JAR" -p 'net.minecraft.entity.mob.AbstractSkeletonEntity' >/dev/null 2>&1; then
-              echo "Clase encontrada en JAR: $JAR"
-              javap -cp "$JAR" -p 'net.minecraft.entity.mob.AbstractSkeletonEntity' | grep -i -E "step|sound|SoundEvent" || javap -cp "$JAR" -p 'net.minecraft.entity.mob.AbstractSkeletonEntity'
-              break
-            fi
-          done
-
-      - name: Fail if Gradle build failed
-        if: steps.build_gradle.outcome == 'failure'
-        run: exit 1
 
       - name: Upload mod JAR artifact
         uses: actions/upload-artifact@v4
