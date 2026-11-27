@@ -18,7 +18,7 @@ import net.minecraft.world.LocalDifficulty;
 import net.minecraft.world.World;
 
 /**
- * Esqueleto oscuro: arco normal, flechas con Lentitud y mucha velocidad de movimiento.
+- Esqueleto oscuro: arco normal, flechas con Lentitud y mucha velocidad de movimiento.
  */
 public class DarkSkeletonEntity extends AbstractSkeletonEntity {
 
@@ -54,7 +54,7 @@ public class DarkSkeletonEntity extends AbstractSkeletonEntity {
     }
 
     @Override
-    protected SoundEvent getStepSound() {
+    SoundEvent getStepSound() {
         return SoundEvents.ENTITY_SKELETON_STEP;
     }
 
