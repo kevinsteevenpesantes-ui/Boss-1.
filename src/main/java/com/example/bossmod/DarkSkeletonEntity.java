@@ -75,8 +75,3 @@ public class DarkSkeletonEntity extends AbstractSkeletonEntity {
         return SoundEvents.ENTITY_SKELETON_DEATH;
     }
 }
-    @Override
-    protected SoundEvent getDeathSound() {
-        return SoundEvents.ENTITY_SKELETON_DEATH;
-    }
-}
