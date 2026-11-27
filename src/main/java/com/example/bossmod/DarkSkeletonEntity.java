@@ -53,7 +53,7 @@ public class DarkSkeletonEntity extends AbstractSkeletonEntity {
         }
     }
 
-    
+    @Override
     protected SoundEvent getStepSound() {
         return SoundEvents.ENTITY_SKELETON_STEP;
     }
