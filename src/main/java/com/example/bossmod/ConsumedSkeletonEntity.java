@@ -25,10 +25,10 @@ import net.minecraft.world.LocalDifficulty;
 import net.minecraft.world.World;
 
 /**
- * Esqueleto consumido:
- * - A distancia: ballesta, flechas casi sin dispersion con Wither II.
- * - Si el objetivo se acerca (< 4 bloques): saca un hacha, ataque fuerte + Wither II.
- * - Vuelve a la ballesta cuando el objetivo se aleja (> 6 bloques).
+- Esqueleto consumido:
+- - A distancia: ballesta, flechas casi sin dispersion con Wither II.
+- - Si el objetivo se acerca (< 4 bloques): saca un hacha, ataque fuerte + Wither II.
+- - Vuelve a la ballesta cuando el objetivo se aleja (> 6 bloques).
  */
 public class ConsumedSkeletonEntity extends AbstractSkeletonEntity {
 
@@ -127,7 +127,7 @@ public class ConsumedSkeletonEntity extends AbstractSkeletonEntity {
     }
 
     // ---- Sonidos ----
-    
+    @Override
     protected SoundEvent getStepSound() {
         return SoundEvents.ENTITY_SKELETON_STEP;
     }
