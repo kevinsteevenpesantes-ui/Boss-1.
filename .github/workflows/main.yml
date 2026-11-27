@@ -23,12 +23,23 @@ jobs:
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v3
 
-      - name: Inspect getStepSound in AbstractSkeletonEntity sources
-        run: |
-          find /home/runner/.gradle -name "*AbstractSkeletonEntity*.java" -exec grep -n -C 3 "getStepSound" {} + 2>/dev/null || true
-
       - name: Build with Gradle
+        id: build_gradle
+        continue-on-error: true
         run: gradle build --no-daemon
+
+      - name: Inspect AbstractSkeletonEntity methods with javap
+        if: steps.build_gradle.outcome == 'failure'
+        run: |
+          JAR=$(find /home/runner/.gradle/caches/fabric-loom -name "*minecraft*merged*.jar" -o -name "*minecraft*mapped*.jar" 2>/dev/null | head -n 1)
+          echo "JAR encontrado: $JAR"
+          if [ -n "$JAR" ]; then
+            javap -cp "$JAR" -p 'net.minecraft.entity.mob.AbstractSkeletonEntity' | grep -i -E "step|sound|SoundEvent" || javap -cp "$JAR" -p 'net.minecraft.entity.mob.AbstractSkeletonEntity'
+          fi
+
+      - name: Fail if Gradle build failed
+        if: steps.build_gradle.outcome == 'failure'
+        run: exit 1
 
       - name: Upload mod JAR artifact
         uses: actions/upload-artifact@v4
