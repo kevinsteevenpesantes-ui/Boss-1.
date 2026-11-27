@@ -1,3 +1,4 @@
+Ahora corrige darkskeletonentity :
 package com.example.bossmod;
 
 import net.minecraft.entity.EntityType;
@@ -51,6 +52,11 @@ public class DarkSkeletonEntity extends AbstractSkeletonEntity {
                     this
             );
         }
+    }
+
+    
+    SoundEvent getStepSound() {
+        return SoundEvents.ENTITY_SKELETON_STEP;
     }
 
     @Override
