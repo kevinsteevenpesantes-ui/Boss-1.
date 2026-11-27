@@ -127,11 +127,6 @@ public class ConsumedSkeletonEntity extends AbstractSkeletonEntity {
     }
 
     // ---- Sonidos ----
-    
-    SoundEvent getStepSound() {
-        return SoundEvents.ENTITY_SKELETON_STEP;
-    }
-
     @Override
     protected SoundEvent getAmbientSound() {
         return SoundEvents.ENTITY_SKELETON_AMBIENT;
