@@ -1,4 +1,4 @@
-package com.example.bossmod;
+package net.minecraft.entity.mob;
 
 import java.util.EnumSet;
 
@@ -13,7 +13,6 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.entity.mob.AbstractSkeletonEntity;
 import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -107,126 +106,4 @@ public class ConsumedSkeletonEntity extends AbstractSkeletonEntity {
         arrow.addEffect(new StatusEffectInstance(StatusEffects.WITHER, WITHER_TICKS, WITHER_AMPLIFIER));
 
         double dx = target.getX() - this.getX();
-        double dy = target.getBodyY(0.3333333333333333) - arrow.getY();
-        double dz = target.getZ() - this.getZ();
-        double horizontal = Math.sqrt(dx * dx + dz * dz);
-
-        // Dispersion 0 = no falla (la ballesta es precisa).
-        arrow.setVelocity(dx, dy + horizontal * 0.08, dz, ARROW_SPEED, 0.0F);
-
-        this.playSound(SoundEvents.ITEM_CROSSBOW_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
-        serverWorld.spawnEntity(arrow);
-    }
-
-    // ---- Melee con Wither ----
-    private void applyWitherOnMeleeAttack(Entity target) {
-        if (this.getWorld().isClient) return;
-        if (target instanceof LivingEntity living) {
-            living.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, WITHER_TICKS, WITHER_AMPLIFIER), this);
-        }
-    }
-
-    // ---- Sonidos ----
-    @Override
-    protected SoundEvent getAmbientSound() {
-        return SoundEvents.ENTITY_SKELETON_AMBIENT;
-    }
-
-    @Override
-    protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.ENTITY_SKELETON_HURT;
-    }
-
-    @Override
-    protected SoundEvent getDeathSound() {
-        return SoundEvents.ENTITY_SKELETON_DEATH;
-    }
-
-    // ---- Goals ----
-    /** Disparo con ballesta: se acerca si esta lejos, dispara cuando lo ve. Solo activo fuera del modo melee. */
-    static class CrossbowShootGoal extends Goal {
-        private final ConsumedSkeletonEntity mob;
-        private int cooldown = 20;
-
-        CrossbowShootGoal(ConsumedSkeletonEntity mob) {
-            this.mob = mob;
-            this.setControls(EnumSet.of(Control.MOVE, Control.LOOK));
-        }
-
-        @Override
-        public boolean canStart() {
-            LivingEntity t = mob.getTarget();
-            return !mob.meleeMode && t != null && t.isAlive();
-        }
-
-        @Override
-        public boolean shouldContinue() {
-            return canStart();
-        }
-
-        @Override
-        public boolean shouldRunEveryTick() {
-            return true;
-        }
-
-        @Override
-        public void start() {
-            mob.setAttacking(true);
-        }
-
-        @Override
-        public void stop() {
-            mob.setAttacking(false);
-            mob.getNavigation().stop();
-        }
-
-        @Override
-        public void tick() {
-            LivingEntity t = mob.getTarget();
-            if (t == null) return;
-
-            boolean canSee = mob.getVisibilityCache().canSee(t);
-            double distSq = mob.squaredDistanceTo(t);
-            mob.getLookControl().lookAt(t, 30.0F, 30.0F);
-
-            if (!canSee || distSq > 18.0 * 18.0) {
-                mob.getNavigation().startMovingTo(t, 1.0);
-            } else {
-                mob.getNavigation().stop();
-            }
-
-            if (--cooldown <= 0 && canSee) {
-                mob.shootAt(t, 1.0F);
-                cooldown = SHOT_INTERVAL;
-            }
-        }
-    }
-
-    /** Melee solo cuando meleeMode esta activo. */
-    static class ModeMeleeGoal extends MeleeAttackGoal {
-        private final ConsumedSkeletonEntity skeleton;
-
-        ModeMeleeGoal(ConsumedSkeletonEntity mob, double speed, boolean pauseWhenMobIdle) {
-            super(mob, speed, pauseWhenMobIdle);
-            this.skeleton = mob;
-        }
-
-        @Override
-        public boolean canStart() {
-            return skeleton.meleeMode && super.canStart();
-        }
-
-        @Override
-        public boolean shouldContinue() {
-            return skeleton.meleeMode && super.shouldContinue();
-        }
-
-        @Override
-        protected void attack(LivingEntity target) {
-            if (this.getCooldown() <= 0) {
-                super.attack(target);
-                skeleton.applyWitherOnMeleeAttack(target);
-            }
-        }
-    }
-}
+        double dy = target.get
