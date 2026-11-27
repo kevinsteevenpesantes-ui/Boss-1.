@@ -119,6 +119,7 @@ public class ConsumedSkeletonEntity extends AbstractSkeletonEntity {
     }
 
     // ---- Melee con Wither ----
+    @Override
     public boolean tryAttack(ServerWorld world, Entity target) {
         if (!super.tryAttack(world, target)) return false;
         if (target instanceof LivingEntity living) {
@@ -128,6 +129,11 @@ public class ConsumedSkeletonEntity extends AbstractSkeletonEntity {
     }
 
     // ---- Sonidos ----
+    @Override
+    protected SoundEvent getStepSound() {
+        return SoundEvents.ENTITY_SKELETON_STEP;
+    }
+
     @Override
     protected SoundEvent getAmbientSound() {
         return SoundEvents.ENTITY_SKELETON_AMBIENT;
