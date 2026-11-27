@@ -14,7 +14,6 @@ import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.random.Random;
@@ -55,8 +54,8 @@ public class DarkSkeletonEntity extends AbstractSkeletonEntity {
     }
 
     @Override
-    protected BlockSoundGroup getStepSound() {
-        return BlockSoundGroup.STONE;
+    protected SoundEvent getStepSound() {
+        return SoundEvents.ENTITY_SKELETON_STEP;
     }
 
     @Override
