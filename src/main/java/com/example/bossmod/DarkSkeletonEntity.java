@@ -1,4 +1,3 @@
-Ahora corrige darkskeletonentity :
 package com.example.bossmod;
 
 import net.minecraft.entity.EntityType;
